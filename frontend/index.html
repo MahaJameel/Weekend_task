@@ -1,0 +1,134 @@
+<!-- <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Supabase Auth Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="./style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container">
+    <h1>Credential System</h1>
+
+    <div id="auth-forms">
+      <div class="card">
+        <h2>Sign up</h2>
+        <form id="signup-form">
+          <label>Email</label>
+          <input type="email" id="su-email" placeholder="you@example.com" required />
+          <label>Password</label>
+          <input type="password" id="su-password" placeholder="••••••••" required minlength="8" />
+          <button type="submit">Create account</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Log in</h2>
+        <form id="login-form">
+          <label>Email</label>
+          <input type="email" id="li-email" placeholder="you@example.com" required />
+          <label>Password</label>
+          <input type="password" id="li-password" placeholder="••••••••" required />
+          <button type="submit">Log in</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="app" class="hidden">
+      <div class="card">
+        <h2>Account</h2>
+        <p><strong>User ID:</strong> <span id="user-id">-</span></p>
+        <p><strong>Email:</strong> <span id="user-email">-</span></p>
+        <button id="logout-btn" class="secondary">Log out</button>
+      </div>
+
+      <div class="card">
+        <h2>Profile</h2>
+        <form id="profile-form">
+          <label>Full name</label>
+          <input type="text" id="pf-fullname" placeholder="Your full name" />
+          <button type="submit">Save</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Credential System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ✅ Navbar -->
+  <nav class="navbar hidden" id="navbar">
+    <div class="nav-left">
+      <img src="https://i.pravatar.cc/40" alt="Profile" class="profile-pic" id="profile-pic">
+      <span id="nav-username"></span>
+    </div>
+    <button id="nav-logout" class="secondary">Logout</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- Signup -->
+    <div id="signup" class="card">
+      <h2>Sign Up</h2>
+      <form id="signup-form">
+        <label>Email</label>
+        <input type="email" id="su-email" required placeholder="you@example.com">
+        <label>Password</label>
+        <input type="password" id="su-password" required minlength="8" placeholder="••••••••">
+        <button type="submit">Create Account</button>
+      </form>
+      <p>Already registered? <a id="show-login">Login here</a></p>
+    </div>
+
+    <!-- Login -->
+    <div id="login" class="card hidden">
+      <h2>Log In</h2>
+      <form id="login-form">
+        <label>Email</label>
+        <input type="email" id="li-email" required placeholder="you@example.com">
+        <label>Password</label>
+        <input type="password" id="li-password" required placeholder="••••••••">
+        <button type="submit">Login</button>
+      </form>
+      <p>New user? <a id="show-signup">Sign up here</a></p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="card hidden">
+      <h2>Dashboard</h2>
+      <form id="profile-form">
+        <label>Full Name</label>
+        <input type="text" id="pf-fullname" placeholder="Your full name">
+        <button type="submit">Update</button>
+      </form>
+
+      <!-- ✅ Profile Table -->
+      <h3>Your Credentials</h3>
+      <table class="profile-table">
+        <tr><th>Email</th><td id="tb-email"></td></tr>
+        <tr><th>Full Name</th><td id="tb-name"></td></tr>
+      </table>
+
+      <button id="delete-account" class="danger">Delete Account</button>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <!-- External JS -->
+  <script src="app.js"></script>
+</body>
+</html>
